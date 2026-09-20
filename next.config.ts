@@ -9,10 +9,13 @@ const nextConfig: NextConfig = {
   //   z /casino sidebaru).
   // - /hry → /casino: přehled her se ruší bez náhrady, rozcestník všech her
   //   je menu v kasinu.
+  // - / → /casino: coming-soon titulka skončila, / teď rovnou vede na live
+  //   kasino (stejná stránka, na kterou už míří logo v Header).
   async redirects() {
     return [
       { source: "/o-projektu", destination: "/jak-to-funguje", permanent: true },
       { source: "/hry", destination: "/casino", permanent: true },
+      { source: "/", destination: "/casino", permanent: true },
     ];
   },
   images: {
