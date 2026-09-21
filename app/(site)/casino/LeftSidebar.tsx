@@ -1,21 +1,12 @@
 import Link from "next/link";
-import ArtworkPlaceholder from "../../components/ArtworkPlaceholder";
+import { getActiveSkin } from "../../../lib/casino-skins/index.ts";
 
-// Levé menu — sada sekcí kasina. Vždycky jen /automaty a /jak-to-funguje
-// mají dnes reálnou route; zbytek je připravený placement pro budoucí
-// stránky (viz zadání "nevytvářej kvůli tomu novou stránku"). Položka
-// bez `href` se vykreslí jako neklikací (disabled), ne jako mrtvý "#"
-// odkaz. `active: true` je tady napevno u "Automaty", protože /casino
-// je koncepčně vstupní hala hry, ne samostatná sekce menu.
-const MENU_ITEMS = [
-  { label: "Automaty", href: "/automaty", icon: "A", active: true },
-  { label: "Ruleta", href: null, icon: "R", active: false },
-  { label: "Losy", href: null, icon: "L", active: false },
-  { label: "Žebříčky", href: null, icon: "Ž", active: false },
-  { label: "Profil", href: null, icon: "P", active: false },
-  { label: "Achievementy", href: null, icon: "A", active: false },
-  { label: "Jak funguje", href: "/jak-to-funguje", icon: "?", active: false },
-] as const;
+// Levé menu mobilní/tabletové (legacy) varianty /casino. Položky bere ze
+// STEJNÉHO zdroje jako desktopová stage (`classicSkin.layout.menu.items`),
+// takže se obě verze nemůžou rozejít. Dřív tu byl vlastní zadrátovaný
+// seznam, ve kterém po zrušení Rulety zůstala Ruleta (jako "Brzy") a odkazy
+// na stránky, které už dávno existují (/skorapky, /losy, /zebricky, /profil).
+const MENU_ITEMS = getActiveSkin().layout.menu.items;
 
 export default function LeftSidebar() {
   return (
@@ -28,17 +19,20 @@ export default function LeftSidebar() {
             <Link
               key={item.label}
               href={item.href}
-              className={`gembl-nav-item ${item.active ? "gembl-nav-item--active" : ""}`}
+              // Aktivní je napevno "Automaty": tenhle layout se renderuje jen
+              // na /casino, což je koncepčně vstupní hala Automatů (stejná
+              // logika jako isActiveHref ve stage/MenuOverlay.tsx).
+              className={`gembl-nav-item ${item.href === "/automaty" ? "gembl-nav-item--active" : ""}`}
             >
               <span className="gembl-icon-glyph" aria-hidden="true">
-                {item.icon}
+                {item.label.charAt(0)}
               </span>
               {item.label}
             </Link>
           ) : (
             <span key={item.label} className="gembl-nav-item gembl-nav-item--disabled" aria-disabled="true">
               <span className="gembl-icon-glyph" aria-hidden="true">
-                {item.icon}
+                {item.label.charAt(0)}
               </span>
               {item.label}
               <span className="gembl-tag ml-auto text-[0.6rem]">Brzy</span>
@@ -50,10 +44,7 @@ export default function LeftSidebar() {
       <div className="gembl-panel mt-8">
         <p className="gembl-panel-title text-center">Vítej v kasinu, kde vždycky prohraješ.</p>
         <div className="gembl-panel-body">
-          <ArtworkPlaceholder label="Ilustrace maskota" aspectRatio="3 / 4" />
-          {/* /o-projektu se sloučil do /jak-to-funguje (viz zadání) — odkaz
-              zůstává, jen míří na sloučenou stránku. */}
-          <Link href="/jak-to-funguje" className="gembl-cta gembl-cta--secondary mt-4 w-full">
+          <Link href="/jak-to-funguje" className="gembl-cta gembl-cta--secondary w-full">
             Více info
           </Link>
         </div>

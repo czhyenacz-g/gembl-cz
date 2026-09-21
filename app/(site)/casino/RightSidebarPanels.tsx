@@ -1,5 +1,3 @@
-import ArtworkPlaceholder from "../../components/ArtworkPlaceholder";
-
 // MOCK DATA — žádný per-hráč leaderboard v UCA zatím neexistuje
 // (game_stats_events agreguje napříč VŠEMI hráči anonymně, ne po
 // nicknamu, viz lib/casino/global-stats.ts). Hodnoty jsou natvrdo dané
@@ -49,7 +47,6 @@ export default function RightSidebarPanels() {
       <div className="gembl-panel">
         <p className="gembl-panel-title">Gembl klub</p>
         <div className="gembl-panel-body">
-          <ArtworkPlaceholder label="Ilustrace poháru" aspectRatio="1 / 1" className="mx-auto max-w-[140px]" />
           <p className="mt-3 text-sm text-gembl-muted">Sbírej achievementy a získej exkluzivní odměny.</p>
           {/* Achievementy zatím nemají vlastní přehledovou stránku
               (odemykají se jen jako toasty přímo ve hře) — tlačítko je

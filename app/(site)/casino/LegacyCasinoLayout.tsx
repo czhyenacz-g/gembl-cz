@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import ArtworkPlaceholder from "../../components/ArtworkPlaceholder";
+import { getActiveSkin } from "../../../lib/casino-skins/index.ts";
 import GlobalStatsLine from "../../components/GlobalStatsLine";
 import PromotionSlot from "../../components/promotions/PromotionSlot";
 import AccountPanel from "./AccountPanel";
@@ -22,10 +23,15 @@ const HOW_IT_WORKS = [
   { title: "Vždycky skoro", subtitle: "výhra je vždycky těsně vedle" },
 ] as const;
 
-// Současný poster-grid layout beze změny — fallback pro šířky pod
-// skin.minStageWidth (viz StageViewSwitch) i pro no-JS. Obsah 1:1
-// přesunutý z původního app/(site)/casino/page.tsx.
+// Mobilní/tabletová varianta /casino — používá se pod skin.minStageWidth
+// (viz StageViewSwitch) a pro no-JS. Ukazuje STEJNOU scénu jako desktopová
+// stage (poster z classicSkin), jen bez overlayů: ty jsou měřené na plnou
+// šířku stage a v mobilním měřítku by byly nečitelné. Obsah pod scénou
+// (účet, promo, statistiky, férové podmínky) zůstává, jen už nikde nejsou
+// provizorní "artwork placeholder" boxy — scéna je skutečný artwork.
 export default function LegacyCasinoLayout({ pathname }: { pathname: string }) {
+  const skin = getActiveSkin();
+
   return (
     <div className="gembl-page-grid">
       <LeftSidebar />
@@ -35,27 +41,30 @@ export default function LegacyCasinoLayout({ pathname }: { pathname: string }) {
       </div>
 
       <main className="gembl-content-panel min-w-0">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h1 className="gembl-poster-heading text-4xl text-gembl-ink sm:text-5xl">Automaty</h1>
-            <p className="mt-1 font-serif text-2xl italic text-gembl-red sm:text-3xl">Vždycky skoro.</p>
-          </div>
-          <ArtworkPlaceholder
-            label="Cartoon slot"
-            aspectRatio="1 / 1"
-            className="hidden w-24 shrink-0 sm:flex md:w-28"
+        {/* Nadpis i podtitulek jsou vytištěné v artworku (stejně jako na
+            desktopové stage) — h1 zůstává jen pro SEO/accessibility, ať se
+            text nezdvojuje. */}
+        <h1 className="sr-only">Automaty — Těsně vedle.</h1>
+
+        {/* Stejný poster jako desktopová stage. Statický první snímek stačí
+            (crossfade slideshow má smysl jen na plné stage). */}
+        <div
+          className="relative mx-auto w-full"
+          style={{ aspectRatio: `${skin.designWidth} / ${skin.designHeight}` }}
+        >
+          <Image
+            src={skin.background.src}
+            alt={skin.background.alt}
+            width={skin.designWidth}
+            height={skin.designHeight}
+            priority
+            className="absolute inset-0 h-full w-full object-contain"
           />
         </div>
 
-        {/* Hero: hlavní herní blok — vlevo artwork (dokud není finální
-            ilustrace automatu, viz zadání "nedělej kvůli tomuto kroku
-            velký refactor"), vpravo copy + CTA na skutečnou hru. */}
-        <div className="gembl-panel mt-8 grid grid-cols-1 gap-0 md:grid-cols-2">
-          <div className="gembl-panel-body">
-            <ArtworkPlaceholder label="Slot machine artwork" aspectRatio="4 / 3" />
-          </div>
-
-          <div className="gembl-panel-body flex flex-col justify-center border-t border-gembl-ink md:border-l md:border-t-0">
+        {/* Hero copy + CTA na skutečnou hru (na /casino se nehraje). */}
+        <div className="gembl-panel mt-8">
+          <div className="gembl-panel-body flex flex-col">
             <p className="gembl-poster-heading text-2xl text-gembl-ink sm:text-3xl">
               Zatoč si a uvidíš,
               <br />
@@ -105,9 +114,8 @@ export default function LegacyCasinoLayout({ pathname }: { pathname: string }) {
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {HOW_IT_WORKS.map((step) => (
                 <div key={step.title}>
-                  <ArtworkPlaceholder label="Ilustrace" aspectRatio="1 / 1" />
-                  <p className="mt-2 font-serif text-sm font-bold uppercase text-gembl-ink">{step.title}</p>
-                  <p className="text-xs text-gembl-muted">{step.subtitle}</p>
+                  <p className="font-serif text-sm font-bold uppercase text-gembl-ink">{step.title}</p>
+                  <p className="mt-1 text-xs text-gembl-muted">{step.subtitle}</p>
                 </div>
               ))}
             </div>
