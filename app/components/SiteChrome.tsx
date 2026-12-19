@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { getActiveSkin } from "../../lib/casino-skins/index.ts";
 import { useMinWidth } from "../../lib/use-min-width.ts";
+import DomainForSaleBanner from "./DomainForSaleBanner";
 import Footer from "./Footer";
 import Header from "./Header";
 
@@ -57,6 +58,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
 
   return (
     <div className={hideChrome ? undefined : "flex min-h-screen flex-col"}>
+      <DomainForSaleBanner />
       {!hideChrome && <Header />}
       <main className={hideChrome ? undefined : "flex-1"}>{children}</main>
       {!hideChrome && <Footer />}

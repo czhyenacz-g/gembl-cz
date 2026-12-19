@@ -13,6 +13,7 @@ import type { ScratchResult, ScratchTicketPhase } from "../../../lib/losy/types.
 import { MIN_BET } from "../../config/site.ts";
 import ArtworkScene from "../../components/stage/ArtworkScene.tsx";
 import ScratchLayer from "./ScratchLayer.tsx";
+import { CREDIT_SALES_ENABLED_CLIENT } from "../../../lib/wallet/sales";
 
 // Cena losu pro MVP (viz zadání "10 G") — reuse MIN_BET ze sdíleného
 // site configu (stejné jako /automaty a /skorapky), ne vlastní
@@ -339,7 +340,7 @@ export default function ScratchCard() {
               onClick={() => setShowCreditGate(true)}
               className="gembl-tag bg-gembl-paper shadow-hard-sm text-[0.65rem] font-semibold text-gembl-red sm:text-sm"
             >
-              {loggedIn ? "Nemáš dost kreditů. Dobij G." : "Nemáš dost kreditů. Přihlas se a dobij G."}
+              {loggedIn ? (CREDIT_SALES_ENABLED_CLIENT ? "Nemáš dost kreditů. Dobij G." : "Nemáš dost kreditů.") : "Nemáš dost kreditů. Přihlas se a získej G zdarma."}
             </button>
           )}
         </div>

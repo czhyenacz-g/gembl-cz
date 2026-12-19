@@ -1,6 +1,7 @@
 "use client";
 
 import LoginModal from "../auth/LoginModal";
+import { CREDIT_SALES_ENABLED_CLIENT } from "../../../lib/wallet/sales";
 import TopUpModal from "./TopUpModal";
 
 // Jeden gate pro "nedostatek kreditů" se dvěma obsahy podle stavu
@@ -18,5 +19,5 @@ export default function CreditGateModal({
   if (!loggedIn) {
     return <LoginModal onClose={onClose} callbackUrl={callbackUrl} leadText="Přihlas se a pokračuj ve hře." />;
   }
-  return <TopUpModal onClose={onClose} leadText="Došel ti kredit. Dobij G a hraj dál." />;
+  return <TopUpModal onClose={onClose} leadText={CREDIT_SALES_ENABLED_CLIENT ? "Došel ti kredit. Dobij G a hraj dál." : "Došel ti kredit."} />;
 }

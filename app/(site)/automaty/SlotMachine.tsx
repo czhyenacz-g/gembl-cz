@@ -21,6 +21,7 @@ import ArtworkScene from "../../components/stage/ArtworkScene.tsx";
 import { useArtworkReady } from "../../components/stage/use-artwork-ready.ts";
 import AchievementToast from "./AchievementToast";
 import Reel from "./Reel";
+import { CREDIT_SALES_ENABLED_CLIENT } from "../../../lib/wallet/sales";
 
 const SPIN_ANIMATION_MS = 900;
 // Cvakání válců během točení — záměrně řídké (cca 5 ticků za 900ms spin),
@@ -549,7 +550,7 @@ export default function SlotMachine({ embedded, layout, creditGate }: SlotMachin
               onClick={() => setShowCreditGate(true)}
               className="text-center text-xs font-semibold text-gembl-red underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gembl-red"
             >
-              {loggedIn ? "Nemáš dost kreditů." : "Přihlas se a dobij G."}
+              {loggedIn ? "Nemáš dost kreditů." : "Přihlas se a získej G zdarma."}
             </button>
           )}
         </div>
@@ -727,7 +728,7 @@ export default function SlotMachine({ embedded, layout, creditGate }: SlotMachin
               onClick={() => setShowCreditGate(true)}
               className="text-sm font-semibold text-gembl-red underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gembl-red md:text-[clamp(0.5rem,1vw,0.75rem)]"
             >
-              {loggedIn ? "Nemáš dost kreditů. Dobij G a hraj dál." : "Nemáš dost kreditů. Přihlas se a dobij G."}
+              {loggedIn ? (CREDIT_SALES_ENABLED_CLIENT ? "Nemáš dost kreditů. Dobij G a hraj dál." : "Nemáš dost kreditů.") : "Nemáš dost kreditů. Přihlas se a získej G zdarma."}
             </button>
           )}
         </div>

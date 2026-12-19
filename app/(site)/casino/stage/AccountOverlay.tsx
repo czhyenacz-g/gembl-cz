@@ -6,6 +6,7 @@ import { useSession } from "../../../../lib/auth/use-session-client.ts";
 import { loadPlayerState, subscribePlayerState } from "../../../../lib/casino/storage.ts";
 import type { CasinoSkin } from "../../../../lib/casino-skins/index.ts";
 import { rectStyle } from "../../../../lib/casino-skins/rect-style.ts";
+import { CREDIT_SALES_ENABLED_CLIENT } from "../../../../lib/wallet/sales";
 
 // Stejný zdroj pravdy jako AccountPanel.tsx (přihlášený = server přes
 // useSession, host = localStorage) — jen jiná prezentace (napozicovaná
@@ -65,6 +66,16 @@ export default function AccountOverlay({
         {credits === null ? "—" : `${credits.toLocaleString("cs-CZ")} G`}
       </p>
 
+      {loggedIn && !CREDIT_SALES_ENABLED_CLIENT ? (
+        // Dobíjení je vypnuté — CTA rámeček je vypálený v artworku, takže
+        // místo tlačítka jen neaktivní popisek (stejně jako "Historie transakcí").
+        <p
+          style={rectStyle(layout.primaryCta)}
+          className="flex cursor-not-allowed items-center justify-center font-serif text-xs font-bold uppercase tracking-wide text-gembl-paper/70"
+        >
+          Dobíjení vypnuto
+        </p>
+      ) : (
       <button
         type="button"
         style={rectStyle(layout.primaryCta)}
@@ -77,6 +88,7 @@ export default function AccountOverlay({
       >
         {loggedIn ? "Dobít kredit" : "Získat až 800 G"}
       </button>
+      )}
 
       <button
         type="button"

@@ -5,7 +5,7 @@ export const SITE_URL = `https://${SITE_DOMAIN}`;
 export const SITE_TITLE = "GEMBL.cz – jediné kasino, kde předem víš, jak to dopadne";
 
 export const SITE_DESCRIPTION =
-  "Satirické online kasino s virtuálními kredity. Výhra není možná. Ano, vážně. Kredity lze dokoupit, ale nemají peněžní hodnotu a nejde je vybrat.";
+  "Satirické online kasino s virtuálními kredity. Výhra není možná. Ano, vážně. Kredity nemají peněžní hodnotu a nejde je vybrat.";
 
 export const TAGLINE = "Jediné kasino, kde předem víš, jak to dopadne.";
 export const SUBTAGLINE = "Výhra není možná. Ano, vážně.";
@@ -17,7 +17,7 @@ export const SUBTAGLINE = "Výhra není možná. Ano, vážně.";
 // ať je hned jasné, že jde o satiru/hru, ne o skutečné hazardní hraní, a že
 // G nemají peněžní hodnotu.
 export const DISCLAIMER =
-  "GEMBL.cz je satirický zábavní projekt. Nejde o skutečné hazardní hraní — výhra není možná a nelze získat žádnou reálnou cenu. G jsou herní kredity, které lze dokoupit za reálné peníze, ale nemají peněžní hodnotu a nelze je vybrat ani směnit za peníze nebo věcné ceny.";
+  "GEMBL.cz je satirický zábavní projekt. Nejde o skutečné hazardní hraní — výhra není možná a nelze získat žádnou reálnou cenu. G jsou herní kredity bez peněžní hodnoty — nelze je vybrat ani směnit za peníze nebo věcné ceny.";
 
 // /hry a /o-projektu byly zrušené (obsah /o-projektu se přesunul jako další
 // sekce na /jak-to-funguje), takže v menu zůstávají jen živé stránky.
@@ -38,3 +38,9 @@ export const STARTING_CREDITS = 100;
 export const MIN_BET = 10;
 export const MAX_BET = 100;
 export const BET_STEP = 10;
+
+// Doména gembl.cz je na prodej (zadání 2026-12-19) — pruh nahoře na všech
+// stránkách, viz app/components/DomainForSaleBanner.tsx. Kontakt jde přes
+// Zoho přesměrování info@DOMENA (viz CLAUDE.md, sekce E-mail).
+export const DOMAIN_FOR_SALE = true;
+export const DOMAIN_SALE_CONTACT = `info@${SITE_DOMAIN}`;

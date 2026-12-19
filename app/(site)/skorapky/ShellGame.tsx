@@ -13,6 +13,7 @@ import type { CupIndex, ShellGamePhase, ShuffleStep } from "../../../lib/skorapk
 import { MIN_BET } from "../../config/site.ts";
 import ArtworkScene from "../../components/stage/ArtworkScene.tsx";
 import Cup from "./Cup.tsx";
+import { CREDIT_SALES_ENABLED_CLIENT } from "../../../lib/wallet/sales";
 
 // Fixní sázka pro MVP (viz zadání "preferuji teď jednoduchost") — reuse
 // MIN_BET ze sdíleného site configu (stejné min/max jako /automaty), ne
@@ -348,7 +349,7 @@ export default function ShellGame() {
               onClick={() => setShowCreditGate(true)}
               className="gembl-tag bg-gembl-paper shadow-hard-sm text-[0.65rem] font-semibold text-gembl-red sm:text-sm"
             >
-              {loggedIn ? "Nemáš dost kreditů. Dobij G." : "Nemáš dost kreditů. Přihlas se a dobij G."}
+              {loggedIn ? (CREDIT_SALES_ENABLED_CLIENT ? "Nemáš dost kreditů. Dobij G." : "Nemáš dost kreditů.") : "Nemáš dost kreditů. Přihlas se a získej G zdarma."}
             </button>
           )}
         </div>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import LoginModal from "../../components/auth/LoginModal";
 import TopUpModal from "../../components/wallet/TopUpModal";
+import { CREDIT_SALES_ENABLED_CLIENT } from "../../../lib/wallet/sales";
 import { useSession } from "../../../lib/auth/use-session-client";
 import { loadPlayerState } from "../../../lib/casino/storage";
 import type { PlayerState } from "../../../lib/casino/types";
@@ -27,9 +28,11 @@ export function ProfilActions() {
   return (
     <>
       {loggedIn ? (
-        <button type="button" className="gembl-cta" onClick={() => setModal("topup")}>
-          Dobít kredit
-        </button>
+        CREDIT_SALES_ENABLED_CLIENT && (
+          <button type="button" className="gembl-cta" onClick={() => setModal("topup")}>
+            Dobít kredit
+          </button>
+        )
       ) : (
         <button type="button" className="gembl-cta" onClick={() => setModal("login")}>
           Získat až 800 G

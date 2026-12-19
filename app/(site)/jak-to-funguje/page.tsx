@@ -3,9 +3,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import ContentPage from "../../components/stage/ContentPage";
 import { BET_STEP, DISCLAIMER, MAX_BET, MIN_BET, STARTING_CREDITS } from "../../config/site";
+import { CREDIT_SALES_ENABLED_CLIENT } from "../../../lib/wallet/sales";
 
 const TITLE = "Jak to funguje";
-const DESCRIPTION = "Virtuální kredity, které lze dokoupit, ale ne vybrat. Výhra vždy 0 G. Jasně a bez malého písma.";
+const DESCRIPTION = "Virtuální kredity, které nejde vybrat. Výhra vždy 0 G. Jasně a bez malého písma.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -56,10 +57,17 @@ export default function JakToFungujePage() {
         </Section>
 
         <Section title="Jak funguje dobití">
-          <p>
-            Když G dojdou, dají se dokoupit v korunách (1 Kč = 1 G) přes Stripe. Nikdy se ale nedají vybrat zpátky ani
-            směnit za věcné ceny a dokoupit si je může jen přihlášený účet.
-          </p>
+          {CREDIT_SALES_ENABLED_CLIENT ? (
+            <p>
+              Když G dojdou, dají se dokoupit v korunách (1 Kč = 1 G) přes Stripe. Nikdy se ale nedají vybrat zpátky ani
+              směnit za věcné ceny a dokoupit si je může jen přihlášený účet.
+            </p>
+          ) : (
+            <p>
+              Nákup G za peníze je vypnutý. Hraje se jen s G, které dostaneš zdarma — a ty se stejně nedají vybrat ani
+              směnit za věcné ceny.
+            </p>
+          )}
         </Section>
 
         <Section title="Jak funguje přihlášení">
@@ -101,10 +109,12 @@ export default function JakToFungujePage() {
 
         <Section title="Důležité upozornění" accent>
           <p className="text-gembl-ink">{DISCLAIMER}</p>
-          <p className="mt-2 text-gembl-muted">
-            G si lze dokoupit za reálné peníze přes Stripe, ale nikdy nejdou vybrat, převést na jiného hráče ani
-            směnit zpátky za peníze nebo věcné ceny. Výhra se tím nemění — pořád je vždy přesně 0 G.
-          </p>
+          {CREDIT_SALES_ENABLED_CLIENT && (
+            <p className="mt-2 text-gembl-muted">
+              G si lze dokoupit za reálné peníze přes Stripe, ale nikdy nejdou vybrat, převést na jiného hráče ani
+              směnit zpátky za peníze nebo věcné ceny. Výhra se tím nemění — pořád je vždy přesně 0 G.
+            </p>
+          )}
         </Section>
       </div>
     </ContentPage>

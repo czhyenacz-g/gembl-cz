@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import LoginModal from "../../components/auth/LoginModal";
 import { useAudio } from "../../../lib/audio/AudioProvider.tsx";
 import TopUpModal from "../../components/wallet/TopUpModal";
+import { CREDIT_SALES_ENABLED_CLIENT } from "../../../lib/wallet/sales";
 import { useSession } from "../../../lib/auth/use-session-client";
 import { loadPlayerState, subscribePlayerState } from "../../../lib/casino/storage";
 
@@ -51,16 +52,18 @@ export default function AccountPanel() {
 
         <div className="mt-5 flex w-full flex-col gap-2">
           {loggedIn ? (
-            <button
-              type="button"
-              className="gembl-cta w-full"
-              onClick={() => {
-                playSfx("ui_click");
-                setShowTopUp(true);
-              }}
-            >
-              Dobít kredit
-            </button>
+            CREDIT_SALES_ENABLED_CLIENT && (
+              <button
+                type="button"
+                className="gembl-cta w-full"
+                onClick={() => {
+                  playSfx("ui_click");
+                  setShowTopUp(true);
+                }}
+              >
+                Dobít kredit
+              </button>
+            )
           ) : (
             <button
               type="button"

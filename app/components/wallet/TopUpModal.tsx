@@ -37,10 +37,10 @@ export default function TopUpModal({ onClose, leadText }: { onClose: () => void;
   }
 
   return (
-    <ModalShell title="Došel ti kredit?" onClose={onClose}>
+    <ModalShell title={CREDIT_SALES_ENABLED_CLIENT ? "Došel ti kredit?" : "Dobíjení vypnuto"} onClose={onClose}>
       {leadText && <p className="mb-2 text-sm font-semibold text-gembl-red">{leadText}</p>}
       {!CREDIT_SALES_ENABLED_CLIENT ? (
-        <p className="text-sm text-gembl-ink">Dobíjení G je teď dočasně pozastavené. Zdarma získané G můžeš dál hrát.</p>
+        <p className="text-sm text-gembl-ink">Nákup G za peníze je vypnutý. Zdarma získané G můžeš dál prohrávat — tak, jak to má být.</p>
       ) : (
       <>
       <p className="text-sm text-gembl-ink">Dobij G a hraj dál.</p>
