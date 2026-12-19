@@ -53,3 +53,23 @@ describe("POST /api/checkout/session", () => {
     assert.doesNotMatch(source, /localhost|gembl\.cz\//);
   });
 });
+
+describe("prodej G je fail-closed (LEGAL_AUDIT_2026)", () => {
+  test("route vrací 503 sales_paused dřív, než cokoli dalšího udělá", () => {
+    const gate = source.indexOf("if (!isCreditSalesEnabled())");
+    assert.ok(gate !== -1 && gate < source.indexOf("getCurrentUser()"));
+    assert.match(source, /error: "sales_paused" \}, \{ status: 503 \}/);
+  });
+
+  test("bez CREDIT_SALES_ENABLED=true je prodej vypnutý", async () => {
+    const { isCreditSalesEnabled } = await import("../lib/wallet/sales.ts");
+    const prev = process.env.CREDIT_SALES_ENABLED;
+    delete process.env.CREDIT_SALES_ENABLED;
+    assert.equal(isCreditSalesEnabled(), false);
+    process.env.CREDIT_SALES_ENABLED = "1";
+    assert.equal(isCreditSalesEnabled(), false);
+    process.env.CREDIT_SALES_ENABLED = "true";
+    assert.equal(isCreditSalesEnabled(), true);
+    if (prev === undefined) delete process.env.CREDIT_SALES_ENABLED; else process.env.CREDIT_SALES_ENABLED = prev;
+  });
+});

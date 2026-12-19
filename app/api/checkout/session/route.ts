@@ -3,11 +3,14 @@ import { getCurrentUser } from "../../../../lib/auth/current-user";
 import { getSiteUrl } from "../../../../lib/site-url";
 import { getStripe } from "../../../../lib/stripe/client";
 import { getCreditPackage } from "../../../../lib/wallet/packages";
+import { isCreditSalesEnabled } from "../../../../lib/wallet/sales";
 
 // Frontend posílá jen `packageId` — cenu, počet G a Stripe amount si server
 // vždy dohledá v CREDIT_PACKAGES (lib/wallet/packages.ts), nikdy nevěří
 // hodnotám z requestu (viz zadání "Nepřebírej důvěryhodně cenu ani G z klienta").
 export async function POST(request: Request) {
+  if (!isCreditSalesEnabled()) return NextResponse.json({ error: "sales_paused" }, { status: 503 });
+
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 

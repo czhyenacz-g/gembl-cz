@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAudio } from "../../../lib/audio/AudioProvider.tsx";
 import { CREDIT_PACKAGES } from "../../../lib/wallet/packages";
+import { CREDIT_SALES_ENABLED_CLIENT } from "../../../lib/wallet/sales";
 import ModalShell from "../ModalShell";
 
 export default function TopUpModal({ onClose, leadText }: { onClose: () => void; leadText?: string }) {
@@ -38,6 +39,10 @@ export default function TopUpModal({ onClose, leadText }: { onClose: () => void;
   return (
     <ModalShell title="Došel ti kredit?" onClose={onClose}>
       {leadText && <p className="mb-2 text-sm font-semibold text-gembl-red">{leadText}</p>}
+      {!CREDIT_SALES_ENABLED_CLIENT ? (
+        <p className="text-sm text-gembl-ink">Dobíjení G je teď dočasně pozastavené. Zdarma získané G můžeš dál hrát.</p>
+      ) : (
+      <>
       <p className="text-sm text-gembl-ink">Dobij G a hraj dál.</p>
 
       <div className="mt-4 flex flex-col gap-2">
@@ -56,6 +61,8 @@ export default function TopUpModal({ onClose, leadText }: { onClose: () => void;
       </div>
 
       <p className="mt-3 text-xs text-gembl-muted">1 Kč = 1 G</p>
+      </>
+      )}
       <p className="mt-3 text-[11px] text-gembl-muted">
         G jsou digitální herní kredity používané pouze v GEMBL.cz. Nelze je vybrat, převést na peníze ani směnit za
         peněžní či věcné ceny.
