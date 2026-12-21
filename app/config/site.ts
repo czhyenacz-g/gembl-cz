@@ -40,7 +40,6 @@ export const MAX_BET = 100;
 export const BET_STEP = 10;
 
 // Doména gembl.cz je na prodej (zadání 2026-12-19) — pruh nahoře na všech
-// stránkách, viz app/components/DomainForSaleBanner.tsx. Kontakt jde přes
-// Zoho přesměrování info@DOMENA (viz CLAUDE.md, sekce E-mail).
+// stránkách, viz app/components/DomainForSaleBanner.tsx.
 export const DOMAIN_FOR_SALE = true;
-export const DOMAIN_SALE_CONTACT = `info@${SITE_DOMAIN}`;
+export const DOMAIN_SALE_CONTACT = "hynek@darbujan.com";
