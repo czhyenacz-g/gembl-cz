@@ -40,5 +40,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.4,
     },
+    {
+      url: `${SITE_URL}/mcp`,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
   ];
 }

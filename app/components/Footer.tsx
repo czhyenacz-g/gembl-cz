@@ -13,6 +13,9 @@ export default function Footer() {
                 {link.label}
               </Link>
             ))}
+            <Link href="/mcp" className="transition hover:text-gembl-red">
+              Pro AI (MCP)
+            </Link>
           </nav>
         </div>
         <hr className="gembl-rule my-4" />

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.darbujan/gembl",
+  "title": "GEMBL.cz",
+  "description": "Satirical Czech casino with virtual credits where winning is impossible.",
+  "version": "1.0.0",
+  "websiteUrl": "https://gembl.cz/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://gembl.cz/api/mcp"
+    }
+  ]
+}
